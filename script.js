@@ -19,7 +19,7 @@ let activeGroup = siteData.groups[0].id;
 let activeCategory = siteData.groups[0].categories[0].id;
 let heroIndex = 0;
 let heroTimer = null;
-let visibleCount = 18;
+let visibleCount = 6;
 
 const services = [
   "平面设计",
@@ -163,7 +163,7 @@ function renderSubTabs() {
   subTabs.querySelectorAll("button").forEach((button) => {
     button.addEventListener("click", () => {
       activeCategory = button.dataset.category;
-      visibleCount = 18;
+      visibleCount = 6;
       renderPortfolio();
     });
   });
@@ -204,7 +204,7 @@ function renderPortfolio() {
   if (visibleCount < images.length) {
     portfolioActions.innerHTML = `<button class="load-more-button" type="button">加载更多</button>`;
     portfolioActions.querySelector(".load-more-button").addEventListener("click", () => {
-      visibleCount += 18;
+      visibleCount += 12;
       renderPortfolio();
     });
   } else {
@@ -243,7 +243,7 @@ function bindProtection() {
 function renderAll() {
   renderGroupTabs();
   renderSubTabs();
-  visibleCount = 18;
+  visibleCount = 6;
   renderPortfolio();
 }
 

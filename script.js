@@ -43,7 +43,9 @@ function buildImageList(category) {
   const images = [];
   for (let i = 1; i <= category.count; i++) {
     const index = String(i).padStart(2, "0");
-    images.push(`${category.folder}${index}.jpg`);
+    const original = `${category.folder}${index}.jpg`;
+    const thumb = original.replace("./assets/", "./thumbs/");
+    images.push({ original, thumb });
   }
   return images;
 }
@@ -173,9 +175,9 @@ function renderPortfolio() {
   libraryIntro.textContent = `${group.intro} 当前浏览：${category.name}`;
 
   portfolioGrid.innerHTML = images.map((imageUrl, index) => `
-    <button class="gallery-card is-entering" type="button" data-image="${imageUrl}" data-caption="${category.name} 第 ${index + 1} 张">
+    <button class="gallery-card is-entering" type="button" data-image="${imageUrl.original}" data-caption="${category.name} 第 ${index + 1} 张">
       <div class="gallery-image" style="aspect-ratio: ${category.thumbRatio || "2 / 1"};">
-        <img src="${imageUrl}" alt="${category.name} 第 ${index + 1} 张" loading="lazy" draggable="false">
+        <img src="${imageUrl.thumb}" alt="${category.name} 第 ${index + 1} 张" loading="lazy" draggable="false" onerror="this.onerror=null;this.src='${imageUrl.original}'">
       </div>
       <div class="gallery-info">
         <strong>${category.name}</strong>

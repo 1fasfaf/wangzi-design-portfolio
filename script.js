@@ -1,6 +1,7 @@
 const groupTabs = document.getElementById("groupTabs");
 const subTabs = document.getElementById("subTabs");
 const portfolioGrid = document.getElementById("portfolioGrid");
+const portfolioActions = document.getElementById("portfolioActions");
 const servicesGrid = document.getElementById("servicesGrid");
 const casesTitle = document.getElementById("casesTitle");
 const casesCount = document.getElementById("casesCount");
@@ -18,6 +19,7 @@ let activeGroup = siteData.groups[0].id;
 let activeCategory = siteData.groups[0].categories[0].id;
 let heroIndex = 0;
 let heroTimer = null;
+let visibleCount = 18;
 
 const services = [
   "平面设计",
@@ -45,7 +47,8 @@ function buildImageList(category) {
     const index = String(i).padStart(2, "0");
     const original = `${category.folder}${index}.jpg`;
     const thumb = original.replace("./assets/", "./thumbs/");
-    images.push({ original, thumb });
+    const preview = original.replace("./assets/", "./previews/");
+    images.push({ original, thumb, preview });
   }
   return images;
 }
@@ -160,6 +163,7 @@ function renderSubTabs() {
   subTabs.querySelectorAll("button").forEach((button) => {
     button.addEventListener("click", () => {
       activeCategory = button.dataset.category;
+      visibleCount = 18;
       renderPortfolio();
     });
   });
@@ -169,13 +173,14 @@ function renderPortfolio() {
   const group = getGroup(activeGroup);
   const category = getCategory(activeGroup, activeCategory);
   const images = buildImageList(category);
+  const visibleImages = images.slice(0, visibleCount);
 
   casesTitle.textContent = `${group.name} / ${category.name}`;
   casesCount.textContent = `${category.count}张`;
   libraryIntro.textContent = `${group.intro} 当前浏览：${category.name}`;
 
-  portfolioGrid.innerHTML = images.map((imageUrl, index) => `
-    <button class="gallery-card is-entering" type="button" data-image="${imageUrl.original}" data-caption="${category.name} 第 ${index + 1} 张">
+  portfolioGrid.innerHTML = visibleImages.map((imageUrl, index) => `
+    <button class="gallery-card is-entering" type="button" data-image="${imageUrl.preview}" data-fallback="${imageUrl.original}" data-caption="${category.name} 第 ${index + 1} 张">
       <div class="gallery-image" style="aspect-ratio: ${category.thumbRatio || "2 / 1"};">
         <img src="${imageUrl.thumb}" alt="${category.name} 第 ${index + 1} 张" loading="lazy" draggable="false" onerror="this.onerror=null;this.src='${imageUrl.original}'">
       </div>
@@ -189,8 +194,22 @@ function renderPortfolio() {
   portfolioGrid.querySelectorAll(".gallery-card").forEach((card) => {
     card.addEventListener("click", () => {
       openLightbox(card.dataset.image, card.dataset.caption);
+      lightboxImage.onerror = () => {
+        lightboxImage.onerror = null;
+        lightboxImage.src = card.dataset.fallback;
+      };
     });
   });
+
+  if (visibleCount < images.length) {
+    portfolioActions.innerHTML = `<button class="load-more-button" type="button">加载更多</button>`;
+    portfolioActions.querySelector(".load-more-button").addEventListener("click", () => {
+      visibleCount += 18;
+      renderPortfolio();
+    });
+  } else {
+    portfolioActions.innerHTML = "";
+  }
 }
 
 function renderServices() {
@@ -224,6 +243,7 @@ function bindProtection() {
 function renderAll() {
   renderGroupTabs();
   renderSubTabs();
+  visibleCount = 18;
   renderPortfolio();
 }
 

@@ -423,6 +423,29 @@ section {
   gap: 16px;
 }
 
+.portfolio-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 22px;
+}
+
+.load-more-button {
+  min-height: 46px;
+  padding: 0 20px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.load-more-button:hover {
+  transform: translateY(-2px);
+  border-color: rgba(102, 240, 255, 0.24);
+  background: rgba(255, 255, 255, 0.06);
+}
+
 .gallery-card {
   overflow: hidden;
   border: 1px solid var(--line);
